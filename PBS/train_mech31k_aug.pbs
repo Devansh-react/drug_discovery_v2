@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N mech31k_aug
+#PBS -q workq
+#PBS -l select=1:ncpus=32:ngpus=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+
+cd /Data1/cm_22112025/drug_discovery_v2
+
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh
+
+conda activate reactiont5
+
+export PYTHONNOUSERSITE=1
+export TOKENIZERS_PARALLELISM=false
+export CUDA_VISIBLE_DEVICES=MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e
+
+python3 -u scripts/training/train_mech31k_aug.py \
+> logs/train/mech31k_aug_train.log 2>&1

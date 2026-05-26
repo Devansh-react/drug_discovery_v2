@@ -1,0 +1,17 @@
+torch==2.5.1
+transformers
+peft
+accelerate
+bitsandbytes
+datasets
+sentencepiece
+protobuf
+safetensors
+pandas
+numpy
+scikit-learn
+evaluate
+rouge-score
+nltk
+tqdm
+rdkit
